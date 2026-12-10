@@ -159,6 +159,10 @@ class Bubble:
             return []  # The bubble already touches its speaker.
         edge_x, edge_y = start_x + dx * inside, start_y + dy * inside
         if self.kind == "thought":
+            if length < 50:  # There is only room for one small puff.
+                reach = (self.edge + length / 0.8) / 2 + 2
+                return [tag("circle", cx=edge_x + dx * reach, cy=edge_y + dy * reach,
+                            r=4)]
             return [
                 tag("circle", cx=edge_x + dx * reach, cy=edge_y + dy * reach, r=r)
                 for reach, r in ((self.edge + 0.3 * length, 9),

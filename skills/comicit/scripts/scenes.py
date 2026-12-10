@@ -12,7 +12,7 @@ CORAL = "#ff6b57"
 TEAL = "#2ec4b6"
 
 
-def _inked(name, outline=4, /, **attributes):
+def inked(name, outline=4, /, **attributes):
     return tag(
         name, stroke=INK, stroke_width=outline, stroke_linejoin="round", **attributes
     )
@@ -36,18 +36,18 @@ def _window():
         tag("path", d="M147 150V340M52 246H242", stroke=PAPER, stroke_width=7)
     )
     parts.append(
-        _inked("rect", 5, x=49, y=147, width=196, height=196, fill="none")
+        inked("rect", 5, x=49, y=147, width=196, height=196, fill="none")
     )
-    parts.append(_inked("rect", x=38, y=340, width=218, height=14, fill=PAPER))
+    parts.append(inked("rect", x=38, y=340, width=218, height=14, fill=PAPER))
     return "".join(parts)
 
 
 def _monitor():
     parts = [
-        _inked("path", d="M412 372H468L478 418H402Z", fill="#8d99ae"),
-        _inked("rect", x=372, y=414, width=136, height=13, rx=5, fill="#cbd3e1"),
-        _inked("rect", 5, x=296, y=178, width=288, height=200, rx=12, fill="#cbd3e1"),
-        _inked("rect", x=312, y=194, width=256, height=160, rx=4, fill="#12203f"),
+        inked("path", d="M412 372H468L478 418H402Z", fill="#8d99ae"),
+        inked("rect", x=372, y=414, width=136, height=13, rx=5, fill="#cbd3e1"),
+        inked("rect", 5, x=296, y=178, width=288, height=200, rx=12, fill="#cbd3e1"),
+        inked("rect", x=312, y=194, width=256, height=160, rx=4, fill="#12203f"),
     ]
     # Each row is (indent, then the width and colour of each piece of "code").
     rows = (
@@ -74,10 +74,10 @@ def _mini_panel(x, y, scale, angle, background, art):
     return tag(
         "g",
         tag("rect", x=-38, y=-30, width=84, height=68, fill=INK, opacity=0.35),
-        _inked("rect", 4, x=-42, y=-34, width=84, height=68, fill=PAPER),
+        inked("rect", 4, x=-42, y=-34, width=84, height=68, fill=PAPER),
         tag("rect", x=-34, y=-26, width=68, height=52, fill=background),
         art,
-        _inked("rect", 3, x=-34, y=-26, width=68, height=52, fill="none"),
+        inked("rect", 3, x=-34, y=-26, width=68, height=52, fill="none"),
         transform=f"translate({x} {y}) rotate({angle}) scale({scale})",
     )
 
@@ -93,15 +93,15 @@ def _flying_story():
         (578, 306, 34, 12, CORAL), (602, 278, 26, -8, TEAL), (612, 322, 30, 4, YELLOW)
     ):
         parts.append(
-            _inked("rect", 3, x=x, y=y, width=width, height=12, rx=6, fill=colour,
+            inked("rect", 3, x=x, y=y, width=width, height=12, rx=6, fill=colour,
                    transform=f"rotate({angle} {x} {y})")
         )
-    hills = _inked("path", 3, d="M-34 26L-12 -6L4 14L16 0L34 26Z", fill="#1c7c74")
-    star = _inked(
+    hills = inked("path", 3, d="M-34 26L-12 -6L4 14L16 0L34 26Z", fill="#1c7c74")
+    star = inked(
         "path", 3, fill=YELLOW,
         d="M0 -20L6 -7L21 -10L11 2L20 14L5 11L0 23L-5 11L-20 14L-11 2L-21 -10L-6 -7Z",
     )
-    bolt = _inked("path", 3, d="M6 -22L-15 4H-2L-7 22L15 -5H2Z", fill=YELLOW)
+    bolt = inked("path", 3, d="M6 -22L-15 4H-2L-7 22L15 -5H2Z", fill=YELLOW)
     parts.append(_mini_panel(676, 262, 0.8, -10, TEAL, hills))
     parts.append(_mini_panel(634, 172, 0.95, 9, CORAL, star))
     parts.append(_mini_panel(716, 92, 1.15, -7, "#6f5bd6", bolt))
@@ -110,7 +110,7 @@ def _flying_story():
 
 def _desk():
     parts = [
-        _inked("rect", 5, x=-10, y=420, width=820, height=100, fill="#e08e45"),
+        inked("rect", 5, x=-10, y=420, width=820, height=100, fill="#e08e45"),
         tag("path", d="M-10 430H810", stroke="#f7b267", stroke_width=8),
         tag("path", d="M30 466H190M250 482H420M520 462H600M650 484H780",
             stroke="#b5652b", stroke_width=4, stroke_linecap="round"),
@@ -119,7 +119,7 @@ def _desk():
         (74, 398, 150, TEAL), (88, 376, 126, CORAL)
     ):
         parts.append(
-            _inked("rect", x=x, y=y, width=width, height=22, rx=3, fill=colour)
+            inked("rect", x=x, y=y, width=width, height=22, rx=3, fill=colour)
         )
         parts.append(
             tag("path", d=f"M{x + 14} {y + 4}V{y + 18}M{x + 22} {y + 4}V{y + 18}",
@@ -133,8 +133,8 @@ def _mug():
         tag("path", d="M660 358q-9 -11 0 -21t0 -20M682 358q-9 -11 0 -21t0 -20",
             fill="none", stroke=PAPER, stroke_width=4, stroke_linecap="round",
             opacity=0.8),
-        _inked("path", 5, d="M698 384h14q14 0 14 14t-14 14h-14", fill="none"),
-        _inked("path", d="M640 370H702L698 420Q697 426 690 426H652Q645 426 644 420Z",
+        inked("path", 5, d="M698 384h14q14 0 14 14t-14 14h-14", fill="none"),
+        inked("path", d="M640 370H702L698 420Q697 426 690 426H652Q645 426 644 420Z",
                fill=CORAL),
         tag("path", d="M652 384L654 412", stroke=PAPER, stroke_width=4,
             stroke_linecap="round", opacity=0.8),
@@ -184,6 +184,9 @@ VIEWS = {
     "mug": (530, 190, 260, 250),
     "window": (20, 50, 260, 310),
 }
+
+# Where the feet go when characters stand on the desk.
+FLOOR = 470
 
 # Things in the scene that can talk, and the point a bubble's tail aims at.
 SPEAKERS = {"monitor": (440, 274), "mug": (671, 385), "moon": (188, 202)}
