@@ -1,0 +1,31 @@
+{
+  "title": "The Night Shift",
+  "layout": "story",
+  "panels": [
+    {
+      "caption": "2 a.m. Everyone has logged off.",
+      "bubbles": [
+        {"text": "Finally. Want to hear a story?", "side": "right", "speaker": "monitor"}
+      ]
+    },
+    {
+      "view": "mug",
+      "bubbles": [
+        {"text": "It's always 2 a.m. with this one.", "kind": "thought", "speaker": "mug"}
+      ]
+    },
+    {
+      "view": "monitor",
+      "bubbles": [
+        {"text": "IT HAS A BUG IN IT!", "kind": "shout", "side": "center", "speaker": "monitor"}
+      ]
+    },
+    {
+      "scene": "story",
+      "caption": "And so the code told its story.",
+      "bubbles": [
+        {"text": "Chapter one: nobody read the README...", "kind": "whisper", "speaker": "monitor"}
+      ]
+    }
+  ]
+}
