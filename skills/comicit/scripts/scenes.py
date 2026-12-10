@@ -141,30 +141,49 @@ def _mug():
     ))
 
 
-def desk_at_night():
-    """A quiet desk where code on a screen becomes a comic."""
+def desk_at_night(ids="scene"):
+    """A quiet desk. The ids prefix keeps scenes on one page independent."""
     dots = tag(
         "pattern",
         tag("circle", cx=7, cy=7, r=2.6, fill="#5d62b5"),
-        id="scene-dots", width=14, height=14, patternUnits="userSpaceOnUse",
+        id=f"{ids}-dots", width=14, height=14, patternUnits="userSpaceOnUse",
         patternTransform="rotate(45)",
     )
     glow = tag(
         "radialGradient",
         tag("stop", offset=0, stop_color="white"),
         tag("stop", offset=1, stop_color="black"),
-        id="scene-glow",
+        id=f"{ids}-glow",
     )
     mask = tag(
         "mask",
-        tag("ellipse", cx=470, cy=270, rx=390, ry=280, fill="url(#scene-glow)"),
-        id="scene-fade", maskUnits="userSpaceOnUse", x=0, y=0,
+        tag("ellipse", cx=470, cy=270, rx=390, ry=280, fill=f"url(#{ids}-glow)"),
+        id=f"{ids}-fade", maskUnits="userSpaceOnUse", x=0, y=0,
         width=WIDTH, height=HEIGHT,
     )
     return "".join((
         tag("defs", dots, glow, mask),
         tag("rect", width=WIDTH, height=HEIGHT, fill="#34377a"),
-        tag("rect", width=WIDTH, height=HEIGHT, fill="url(#scene-dots)",
-            mask="url(#scene-fade)"),
-        _window(), _desk(), _monitor(), _mug(), _flying_story(),
+        tag("rect", width=WIDTH, height=HEIGHT, fill=f"url(#{ids}-dots)",
+            mask=f"url(#{ids}-fade)"),
+        _window(), _desk(), _monitor(), _mug(),
     ))
+
+
+def story_at_night(ids="scene"):
+    """The same desk, with code on the screen becoming a comic."""
+    return desk_at_night(ids) + _flying_story()
+
+
+SCENES = {"desk": desk_at_night, "story": story_at_night}
+
+# Camera views, as (x, y, width, height) on the scene's canvas.
+VIEWS = {
+    "wide": (0, 0, WIDTH, HEIGHT),
+    "monitor": (250, 60, 380, 340),
+    "mug": (530, 190, 260, 250),
+    "window": (20, 50, 260, 310),
+}
+
+# Things in the scene that can talk, and the point a bubble's tail aims at.
+SPEAKERS = {"monitor": (440, 274), "mug": (671, 385), "moon": (188, 202)}
