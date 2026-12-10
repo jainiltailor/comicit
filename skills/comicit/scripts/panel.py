@@ -10,6 +10,7 @@ from pathlib import Path
 
 import scenes
 from bubbles import Bubble, Caption
+from characters import chin_of, draw_character, pick, top_of
 from layouts import PAGE_WIDTH, Frame, arrange
 from svg import tag, text
 
@@ -21,17 +22,17 @@ CAPTION_MAX_LINES = 3
 BUBBLE_WIDTH = 310
 SIDES = ("left", "center", "right")
 
+# Where characters stand, across the panel, and who goes where by default.
+SPOTS = {"left": 0.22, "center": 0.5, "right": 0.78}
+LINE_UPS = {0: (), 1: ("center",), 2: ("left", "right"), 3: SIDES}
+# Character sizes to try, as shares of the panel height, until the words fit.
+SIZES = (0.58, 0.5, 0.43, 0.36)
+
 DEFAULT_CAPTION = "2 a.m. The code has a story to tell."
 DESCRIPTION = (
     "A desk at night. Code on a monitor flies off the screen and becomes "
     "comic panels."
 )
-
-
-def _choose(what, name, options):
-    if name not in options:
-        raise ValueError(f"unknown {what} {name!r}; choose from {', '.join(options)}")
-    return options[name]
 
 
 def _camera(view, frame):
@@ -71,58 +72,149 @@ def _place(box, side, frame, taken, previous):
     return Frame(x, y, box.width, box.height)
 
 
-def draw_panel(frame, scene="desk", view="wide", caption="", bubbles=(), ids="scene"):
+def _line_up(characters):
+    """Decide where each character stands: {name: (spot, details)}."""
+    if len(characters) not in LINE_UPS:
+        raise ValueError(f"a panel holds up to {max(LINE_UPS)} characters")
+    asked = [details["at"] for details in characters if "at" in details]
+    for spot in asked:
+        pick("position", spot, SPOTS)
+        if asked.count(spot) > 1:
+            raise ValueError(f"two characters cannot both stand at {spot!r}")
+    free = [spot for spot in (*LINE_UPS[len(characters)], *SIDES) if spot not in asked]
+    cast = {}
+    for details in characters:
+        name = details["name"]
+        if name in cast:
+            raise ValueError(f"{name!r} is in this panel twice")
+        spot = details.get("at")
+        if spot is None:
+            spot = free[0]
+            free = [other for other in free if other != spot]
+        cast[name] = (spot, details)
+    return cast
+
+
+def _draw_cast(cast, frame, camera, size):
+    """Return (drawings, {name: the area of the head}) for the characters."""
+    zoom = frame.width / camera[2]
+    bottom = frame.y + frame.height
+    places = sorted(SPOTS[spot] for spot, _ in cast.values())
+    gap = min((b - a for a, b in zip(places, places[1:])), default=0.8)
+    scale = min(size * frame.height, gap * frame.width * 0.95) / 190
+    if camera[1] + camera[3] > scenes.FLOOR - 40:
+        floor = min(frame.y + (scenes.FLOOR - camera[1]) * zoom, bottom - 18)
+    else:
+        floor = bottom + 32 * scale  # A close-up without the floor hides the feet.
+    drawings, heads = [], {}
+    for name, (spot, details) in cast.items():
+        pose = details.get("pose", "stand")
+        # Stay far enough from the edges to keep both hands in the picture.
+        reach = min(102 * scale + BORDER, frame.width / 2)
+        x = min(max(frame.x + SPOTS[spot] * frame.width, frame.x + reach),
+                frame.x + frame.width - reach)
+        facing = details.get("facing", "left" if spot == "right" else "right")
+        drawings.append(draw_character(
+            name, x, floor, scale, pose, details.get("expression", "happy"), facing
+        ))
+        top, chin = top_of(name, pose) * scale, chin_of(name, pose) * scale
+        heads[name] = Frame(x - 55 * scale, floor - top, 110 * scale, top - chin)
+    return drawings, heads
+
+
+def _overlaps(a, b):
+    return (a.x < b.x + b.width and b.x < a.x + a.width
+            and a.y < b.y + b.height and b.y < a.y + a.height)
+
+
+def _draw_bubbles(bubbles, frame, camera, taken, cast, heads):
+    """Place and draw every bubble, or raise an error if they do not fit."""
+    zoom = frame.width / camera[2]
+    taken = list(taken)
+    shapes, words = [], []
+    previous = None
+    for index, details in enumerate(bubbles):
+        bubble = Bubble(details["text"], details.get("kind", "speech"),
+                        min(BUBBLE_WIDTH, frame.width - 2 * PADDING))
+        speaker = details.get("speaker")
+        target = None
+        if speaker in heads:
+            head = heads[speaker]
+            target = (head.x + head.width / 2, head.y)
+        elif speaker is not None:
+            point = pick("speaker", speaker, {**scenes.SPEAKERS, **heads})
+            target = (frame.x + (point[0] - camera[0]) * zoom,
+                      frame.y + (point[1] - camera[1]) * zoom)
+
+        if "side" in details:
+            pick("side", details["side"], dict.fromkeys(SIDES))
+            sides = [details["side"]]
+        else:
+            first = cast[speaker][0] if speaker in cast else SIDES[index % 2 * 2]
+            sides = [first, *(side for side in SIDES if side != first)]
+        for side in sides:
+            spot = _place(bubble, side, frame, taken, previous)
+            if (spot.y + spot.height <= frame.y + frame.height - PADDING
+                    and not any(_overlaps(spot, head) for head in heads.values())):
+                break
+        else:
+            raise ValueError(
+                f"bubble {index + 1} does not fit; use fewer or shorter words"
+                + (", or fewer characters" if heads else "")
+            )
+        previous = spot
+        taken.append(spot)
+        shapes.append(bubble.draw_shape(spot.x, spot.y, target))
+        words.append(bubble.draw_words(spot.x, spot.y))
+    # All words go last, so no tail can cover them.
+    return shapes + words
+
+
+def draw_panel(frame, scene="desk", view="wide", caption="", characters=(),
+               bubbles=(), ids="scene"):
     """Draw one panel inside frame.
 
-    Each bubble is a dictionary with "text" and, optionally, "kind", "side"
-    and "speaker". The ids prefix must be different for every panel on a page.
+    Each character is a dictionary with "name" and, optionally, "pose",
+    "expression", "at" and "facing". Each bubble has "text" and, optionally,
+    "kind", "side" and "speaker". The ids prefix must be different for every
+    panel on a page.
     """
-    draw_scene = _choose("scene", scene, scenes.SCENES)
-    camera = _camera(_choose("view", view, scenes.VIEWS), frame)
-    zoom = frame.width / camera[2]
+    draw_scene = pick("scene", scene, scenes.SCENES)
+    camera = _camera(pick("view", view, scenes.VIEWS), frame)
     parts = [
         tag("svg", draw_scene(ids), viewBox=" ".join(f"{n:.2f}" for n in camera),
             overflow="hidden", **frame._asdict()),
-        tag("rect", fill="none", stroke=scenes.INK, stroke_width=BORDER,
-            **frame._asdict()),
     ]
-    room = frame.width - 2 * PADDING
-    taken = []
 
-    box = Caption(caption, min(CAPTION_WIDTH, room))
+    box = Caption(caption, min(CAPTION_WIDTH, frame.width - 2 * PADDING))
     if len(box.lines) > CAPTION_MAX_LINES:
         raise ValueError(
             f"caption needs {len(box.lines)} lines but only {CAPTION_MAX_LINES} "
             "fit; please shorten it"
         )
-    if box.lines:
-        spot = _place(box, "left", frame, taken, None)
-        parts.append(box.draw(spot.x, spot.y))
-        taken.append(spot)
+    taken = [_place(box, "left", frame, [], None)] if box.lines else []
 
-    shapes, words = [], []
-    previous = None
-    for index, details in enumerate(bubbles):
-        bubble = Bubble(details["text"], details.get("kind", "speech"),
-                        min(BUBBLE_WIDTH, room))
-        side = details.get("side", ("left", "right")[index % 2])
-        if side not in SIDES:
-            raise ValueError(f"unknown side {side!r}; choose from {', '.join(SIDES)}")
-        previous = _place(bubble, side, frame, taken, previous)
-        if previous.y + previous.height > frame.y + frame.height - PADDING:
-            raise ValueError(
-                f"bubble {index + 1} does not fit; use fewer or shorter words"
-            )
-        taken.append(previous)
-        target = None
-        if details.get("speaker") is not None:
-            point = _choose("speaker", details["speaker"], scenes.SPEAKERS)
-            target = (frame.x + (point[0] - camera[0]) * zoom,
-                      frame.y + (point[1] - camera[1]) * zoom)
-        shapes.append(bubble.draw_shape(previous.x, previous.y, target))
-        words.append(bubble.draw_words(previous.x, previous.y))
-    # All words go last, so no tail can cover them.
-    return "".join(parts + shapes + words)
+    cast = _line_up(characters)
+    for size in SIZES:
+        figures, heads = _draw_cast(cast, frame, camera, size)
+        try:
+            if any(_overlaps(spot, head) for spot in taken for head in heads.values()):
+                raise ValueError("the caption covers a character; please shorten it")
+            lettering = _draw_bubbles(bubbles, frame, camera, taken, cast, heads)
+            break
+        except ValueError:
+            if not cast or size == SIZES[-1]:
+                raise
+    if figures:
+        parts.append(tag(
+            "svg", *figures, viewBox=" ".join(f"{n:.2f}" for n in frame),
+            overflow="hidden", **frame._asdict()
+        ))
+    parts.append(tag("rect", fill="none", stroke=scenes.INK, stroke_width=BORDER,
+                     **frame._asdict()))
+    if box.lines:
+        parts.append(box.draw(taken[0].x, taken[0].y))
+    return "".join(parts + lettering)
 
 
 def document(title, description, height, panels):

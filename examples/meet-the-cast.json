@@ -1,0 +1,44 @@
+{
+  "title": "Meet the Cast",
+  "layout": "story",
+  "panels": [
+    {
+      "caption": "Every repo has its locals.",
+      "characters": [
+        {"name": "blot", "pose": "wave", "at": "right"}
+      ],
+      "bubbles": [
+        {"text": "Hi! I'm Blot. I draw the comics.", "speaker": "blot"}
+      ]
+    },
+    {
+      "view": "window",
+      "characters": [
+        {"name": "folio", "pose": "think", "expression": "smug"}
+      ],
+      "bubbles": [
+        {"text": "I'm Folio. I have read every file.", "speaker": "folio"}
+      ]
+    },
+    {
+      "view": "mug",
+      "characters": [
+        {"name": "nit", "pose": "shrug", "expression": "smug", "at": "left"}
+      ],
+      "bubbles": [
+        {"text": "I'm Nit. I'm in every file.", "speaker": "nit"}
+      ]
+    },
+    {
+      "characters": [
+        {"name": "folio", "pose": "run", "expression": "angry", "at": "left"},
+        {"name": "nit", "pose": "run", "expression": "worried", "at": "center", "facing": "right"},
+        {"name": "blot", "pose": "cheer", "expression": "happy", "at": "right"}
+      ],
+      "bubbles": [
+        {"text": "COME BACK HERE!", "kind": "shout", "speaker": "folio"},
+        {"text": "This is a great first page.", "kind": "thought", "speaker": "blot"}
+      ]
+    }
+  ]
+}
