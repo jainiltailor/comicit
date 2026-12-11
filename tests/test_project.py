@@ -22,8 +22,8 @@ INSTRUCTIONS = (SKILL / "SKILL.md").read_text(encoding="utf-8")
 
 
 class ExampleTests(unittest.TestCase):
-    def test_there_are_five_comics(self):
-        self.assertEqual(len(COMICS), 5)
+    def test_there_are_six_comics(self):
+        self.assertEqual(len(COMICS), 6)
 
     def test_examples_match_the_code(self):
         fresh = {path.with_suffix(".svg"): page.draw_page(

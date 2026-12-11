@@ -66,13 +66,25 @@ Start a new session and ask:
 You get the comic as an SVG and its script as a JSON file. For a codebase, commit
 both together with the README.
 
+![Nit's long speech does not fit its bubble, so Blot cuts the script and the comic is drawn again](examples/how-it-works.svg)
+
+<details>
+<summary>Read this comic as text</summary>
+
+- Panel 1: You ask for a comic. Folio is thinking, looking calm. Nit is cheering, looking smug. Folio says: “I read your code. Now I'm writing the script.” Nit says: “Great! I prepared a very long speech.”
+- Panel 2: Nit is standing, looking surprised. The monitor says: “Error: panel 2: bubble 1 does not fit.”
+- Panel 3: Blot is pointing, looking happy. Blot says: “Leave the drawing alone. Just cut words in the script!”
+- Panel 4: page.py draws it again. Nit is slumping, looking angry. Blot is cheering, looking happy. Nit says: “Hi.” Blot says: “It fits! Into the README you go.”
+
+</details>
+
 ## Gallery
 
 | From a topic | From a PDF |
 | --- | --- |
 | [![Blot only knows website names, so Folio looks up their numbers in DNS](examples/how-dns-works.svg)](examples/README.md#how-dns-finds-a-website) | [![A library moves its group tables and noise complaints fall from 64 to 9 a month](examples/library-report.svg)](examples/README.md#the-quiet-hours-trial) |
 
-See [all five comics](examples/README.md), each with its script and a request to
+See [all six comics](examples/README.md), each with its script and a request to
 try.
 
 ## Meet the cast

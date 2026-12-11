@@ -11,6 +11,14 @@ Made from this codebase. [Script](comicit-story.json)
 
 ![A README nobody reads becomes a comic, drawn by plain Python, and is a hit](comicit-story.svg)
 
+## The Very Long Speech
+
+Made from this codebase, to show how a comic is made. [Script](how-it-works.json)
+
+> Make a comic that shows how ComicIt makes a comic.
+
+![Nit's long speech does not fit its bubble, so Blot cuts the script and the comic is drawn again](how-it-works.svg)
+
 ## How DNS Finds a Website
 
 Made from a topic. [Script](how-dns-works.json)
