@@ -59,7 +59,7 @@ def _check(value, keys, required, where):
 
 
 def _describe(panels):
-    """Tell the story in words, for screen readers."""
+    """Tell the story in words, with one line for each panel."""
     story = []
     for number, panel in enumerate(panels, 1):
         parts = [panel["caption"]] if panel.get("caption", "").strip() else []
@@ -75,8 +75,9 @@ def _describe(panels):
                 who = f"The {who}" if who else "Someone"
             verb = KINDS[bubble.get("kind", "speech")][3]
             parts.append(f"{who} {verb}: \u201c{bubble['text']}\u201d")
-        story.append(f"Panel {number}: {' '.join(parts) or 'no words.'}")
-    return " ".join(" ".join(story).split())
+        words = " ".join(" ".join(parts).split())
+        story.append(f"Panel {number}: {words or 'no words.'}")
+    return "\n".join(story)
 
 
 def draw_page(script):
