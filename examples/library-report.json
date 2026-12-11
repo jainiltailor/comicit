@@ -1,0 +1,38 @@
+{
+  "title": "The Quiet Hours Trial",
+  "layout": "story",
+  "panels": [
+    {
+      "caption": "March, Maple Street Library. 64 noise complaints.",
+      "characters": [
+        {"name": "folio", "pose": "slump", "expression": "worried", "at": "left"},
+        {"name": "nit", "pose": "point", "expression": "smug", "at": "right"}
+      ],
+      "bubbles": [
+        {"text": "Sixty-four. In one month.", "speaker": "folio"},
+        {"text": "Easy. Ban the visitors.", "speaker": "nit"}
+      ]
+    },
+    {
+      "view": "monitor",
+      "characters": [{"name": "blot", "pose": "think", "expression": "surprised"}],
+      "bubbles": [{"text": "Wait. Why are group tables beside the silent area?", "speaker": "blot"}]
+    },
+    {
+      "view": "mug",
+      "characters": [{"name": "blot", "pose": "point", "at": "left"}],
+      "bubbles": [{"text": "Move all six downstairs, by the cafe!", "speaker": "blot"}]
+    },
+    {
+      "caption": "Eight weeks later: 9 complaints a month.",
+      "characters": [
+        {"name": "folio", "pose": "cheer", "expression": "happy", "at": "left"},
+        {"name": "nit", "pose": "shrug", "expression": "calm", "at": "right"}
+      ],
+      "bubbles": [
+        {"text": "And group bookings are up 30 percent!", "speaker": "folio"},
+        {"text": "Fine. It was the furniture.", "speaker": "nit"}
+      ]
+    }
+  ]
+}

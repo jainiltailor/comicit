@@ -1,0 +1,25 @@
+{
+  "title": "How DNS Finds a Website",
+  "layout": "grid",
+  "panels": [
+    {
+      "view": "window",
+      "characters": [{"name": "blot", "pose": "shrug", "expression": "worried"}],
+      "bubbles": [{"text": "Websites live at numbers? I only know names!", "speaker": "blot"}]
+    },
+    {
+      "view": "mug",
+      "characters": [{"name": "folio", "pose": "point", "expression": "calm", "at": "left"}],
+      "bubbles": [{"text": "So we ask DNS, the internet's address book.", "speaker": "folio"}]
+    },
+    {
+      "view": "monitor",
+      "characters": [{"name": "nit", "pose": "slump", "expression": "sleepy"}],
+      "bubbles": [{"text": "You look it up every single time? I'd quit.", "speaker": "nit"}]
+    },
+    {
+      "characters": [{"name": "folio", "pose": "cheer", "expression": "happy", "at": "left"}],
+      "bubbles": [{"text": "No! I keep each answer for a while.", "speaker": "folio"}]
+    }
+  ]
+}
