@@ -9,40 +9,52 @@ drawn by Python's standard library: no image AI and no API key.
 
 ## What works today
 
-Pages of one to four panels, with original characters, captions and speech
-bubbles. Codebases, PDFs and topics are not supported yet.
+Ask for a comic about a topic, or about a document such as a PDF. You get a page
+of one to four panels with original characters, captions and speech bubbles.
+Comics made straight from a codebase are coming next.
 
-You need Python 3.9 or newer. There is nothing to install.
+You need Python 3.9 or newer, and an AI agent that supports skills, such as
+Claude Code.
 
-## Draw a page
+## Install the skill
 
-Describe the page in a JSON file, then draw it:
+Download the project:
+
+```
+git clone https://github.com/jainiltailor/comicit.git
+```
+
+Then copy the skill to your personal skills folder. On macOS or Linux:
+
+```
+mkdir -p ~/.claude/skills
+cp -r comicit/skills/comicit ~/.claude/skills/
+```
+
+On Windows, in PowerShell:
+
+```
+New-Item -ItemType Directory -Force "$HOME\.claude\skills"
+Copy-Item -Recurse -Force comicit\skills\comicit "$HOME\.claude\skills\"
+```
+
+Start a new session and ask for a comic:
+
+- "Make a comic that explains how DNS works."
+- "Turn report.pdf into a comic for my team."
+
+## Draw a page yourself
+
+You can also write the script by hand. From the project folder:
 
 ```
 python skills/comicit/scripts/page.py examples/meet-the-cast.json -o my-page.svg
 ```
 
 [meet-the-cast.json](examples/meet-the-cast.json) is the script for the comic
-above. Only `panels`, the `name` of each character and the `text` of each bubble
-are required.
-
-| Setting | Where | Choices |
-| --- | --- | --- |
-| `layout` | page | `single`, `duo`, `strip`, `splash`, `grid`, `story` |
-| `scene` | panel | `desk`, `story` |
-| `view` | panel | `wide`, `monitor`, `mug`, `window` |
-| `name` | character | `blot`, `folio`, `nit` |
-| `pose` | character | `stand`, `wave`, `point`, `cheer`, `think`, `shrug`, `run`, `slump` |
-| `expression` | character | `happy`, `calm`, `sad`, `angry`, `surprised`, `worried`, `smug`, `sleepy` |
-| `at` | character | `left`, `center`, `right` |
-| `facing` | character | `left`, `right` |
-| `kind` | bubble | `speech`, `whisper`, `thought`, `shout` |
-| `side` | bubble | `left`, `center`, `right` |
-| `speaker` | bubble | `monitor`, `mug`, `moon`, or a character in the panel |
-
-A page can also have a `title`, and a panel can have a `caption` and up to three
-characters. Bubbles are placed in reading order and never cover a face. If the
-words do not fit, you get an error that says which panel to shorten.
+above. The [script format](skills/comicit/references/script-format.md) lists every
+layout, pose, expression and bubble. If the words do not fit, you get an error
+that says which panel to shorten.
 
 ## Meet the cast
 
