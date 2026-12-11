@@ -1,5 +1,7 @@
 # ComicIt
 
+[![Tests](https://github.com/jainiltailor/comicit/actions/workflows/tests.yml/badge.svg)](https://github.com/jainiltailor/comicit/actions/workflows/tests.yml)
+
 Turn any codebase into a comic that lives in its README.
 
 <!-- comicit:start -->
@@ -100,6 +102,35 @@ Redraw this sheet with
 ```
 python skills/comicit/scripts/panel.py "2 a.m. The code has a story to tell." -o my-panel.svg
 ```
+
+## Examples
+
+| Comic | Made from | Layout |
+| --- | --- | --- |
+| [The README Nobody Read](examples/comicit-story.svg) | This codebase | `story` |
+| [How DNS Finds a Website](examples/how-dns-works.svg) | A topic | `grid` |
+| [The Quiet Hours Trial](examples/library-report.svg) | [A made-up PDF report](examples/library-report.pdf) | `story` |
+| [Meet the Cast](examples/meet-the-cast.svg) | An idea | `story` |
+| [The Night Shift](examples/night-shift.svg) | An idea | `story` |
+
+Each one has its script next to it, as a `.json` file with the same name.
+
+## Run the tests
+
+```
+python -m unittest
+```
+
+The tests need only Python and Git. If you change how something is drawn, redraw
+the comics, because the tests check that they match the code:
+
+```
+python skills/comicit/scripts/page.py examples/night-shift.json
+python skills/comicit/scripts/panel.py -o examples/first-panel.svg
+python skills/comicit/scripts/character_sheet.py -o examples/characters.svg
+```
+
+Run the first command once for each `.json` file in `examples`.
 
 ## License
 
