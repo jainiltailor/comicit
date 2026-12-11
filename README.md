@@ -1,8 +1,11 @@
 # ComicIt
 
 [![Tests](https://github.com/jainiltailor/comicit/actions/workflows/tests.yml/badge.svg)](https://github.com/jainiltailor/comicit/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/jainiltailor/comicit)](https://github.com/jainiltailor/comicit/releases/latest)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Turn any codebase into a comic that lives in its README.
+**Turn any codebase into a comic that lives in its README.** PDFs and topics work
+too.
 
 <!-- comicit:start -->
 ![A README nobody reads becomes a comic, drawn by plain Python, and is a hit](examples/comicit-story.svg)
@@ -18,34 +21,24 @@ Turn any codebase into a comic that lives in its README.
 </details>
 <!-- comicit:end -->
 
-ComicIt is an open-source AI skill in early development. Comics are SVG files
-drawn by Python's standard library: no image AI and no API key.
+ComicIt is a free, open-source skill for AI agents such as Claude Code. The AI
+reads your project and writes the story. Python draws it as an SVG.
 
-## What works today
+- **No image AI and no API key.** Drawing needs only Python, with nothing to install.
+- **Made for GitHub.** Comics are small, sharp at any size, and work in light and dark mode.
+- **Readable by everyone.** The story is added as text, for screen readers and search.
+- **Easy to change.** Each comic comes with a short script. Edit a line and redraw it.
+- **Original characters.** Blot, Folio and Nit belong to this project.
 
-Ask for a comic about:
+## Install
 
-- **a codebase**, placed in its README with the story as text for screen readers
-- **a document**, such as a PDF
-- **any topic** you want to explain
+You need [Python](https://www.python.org/downloads/) 3.9 or newer, and an AI
+agent that supports skills. These steps are for Claude Code.
 
-You get a page of one to four panels with original characters, captions and
-speech bubbles. The comic above is about this project, and ComicIt put it there.
-
-You need Python 3.9 or newer, and an AI agent that supports skills, such as
-Claude Code.
-
-## Install the skill
-
-Download the project:
+On macOS or Linux:
 
 ```
 git clone https://github.com/jainiltailor/comicit.git
-```
-
-Then copy the skill to your personal skills folder. On macOS or Linux:
-
-```
 mkdir -p ~/.claude/skills
 cp -r comicit/skills/comicit ~/.claude/skills/
 ```
@@ -53,34 +46,34 @@ cp -r comicit/skills/comicit ~/.claude/skills/
 On Windows, in PowerShell:
 
 ```
+git clone https://github.com/jainiltailor/comicit.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills"
 Copy-Item -Recurse -Force comicit\skills\comicit "$HOME\.claude\skills\"
 ```
 
-Start a new session and ask for a comic:
+No Git? Download `comicit-skill.zip` from the
+[latest release](https://github.com/jainiltailor/comicit/releases/latest) and
+unzip it into the `.claude/skills` folder in your home folder.
+
+## Use it
+
+Start a new session and ask:
 
 - "Add a comic to this project's README."
-- "Make a comic that explains how DNS works."
 - "Turn report.pdf into a comic for my team."
+- "Make a comic that explains how DNS works."
 
-## Draw a page yourself
+You get the comic as an SVG and its script as a JSON file. For a codebase, commit
+both together with the README.
 
-You can also write the script by hand. From the project folder:
+## Gallery
 
-```
-python skills/comicit/scripts/page.py examples/meet-the-cast.json -o my-page.svg
-```
+| From a topic | From a PDF |
+| --- | --- |
+| [![Blot only knows website names, so Folio looks up their numbers in DNS](examples/how-dns-works.svg)](examples/README.md#how-dns-finds-a-website) | [![A library moves its group tables and noise complaints fall from 64 to 9 a month](examples/library-report.svg)](examples/README.md#the-quiet-hours-trial) |
 
-[meet-the-cast.json](examples/meet-the-cast.json) is the script for the comic
-in the next section. The [script format](skills/comicit/references/script-format.md) lists every
-layout, pose, expression and bubble. If the words do not fit, you get an error
-that says which panel to shorten.
-
-To put a comic in a README, or refresh the one that is there:
-
-```
-python skills/comicit/scripts/add_to_readme.py README.md my-page.svg
-```
+See [all five comics](examples/README.md), each with its script and a request to
+try.
 
 ## Meet the cast
 
@@ -88,49 +81,36 @@ python skills/comicit/scripts/add_to_readme.py README.md my-page.svg
 - **Folio** is a page who has read every file.
 - **Nit** is a small bug with big opinions.
 
-![Blot says hello, Folio has read every file, and Nit is in every file](examples/meet-the-cast.svg)
+![Blot, Folio and Nit in eight poses and eight expressions each](examples/characters.svg)
 
-They have eight poses and eight expressions each:
+## Draw without an AI
 
-![Blot, Folio and Nit in every pose and expression](examples/characters.svg)
-
-Redraw this sheet with
-`python skills/comicit/scripts/character_sheet.py -o characters.svg`.
-
-## Draw a single panel
+Write a script yourself, using the
+[script format](skills/comicit/references/script-format.md), and draw it:
 
 ```
-python skills/comicit/scripts/panel.py "2 a.m. The code has a story to tell." -o my-panel.svg
+python skills/comicit/scripts/page.py examples/night-shift.json -o my-comic.svg
 ```
 
-## Examples
-
-| Comic | Made from | Layout |
-| --- | --- | --- |
-| [The README Nobody Read](examples/comicit-story.svg) | This codebase | `story` |
-| [How DNS Finds a Website](examples/how-dns-works.svg) | A topic | `grid` |
-| [The Quiet Hours Trial](examples/library-report.svg) | [A made-up PDF report](examples/library-report.pdf) | `story` |
-| [Meet the Cast](examples/meet-the-cast.svg) | An idea | `story` |
-| [The Night Shift](examples/night-shift.svg) | An idea | `story` |
-
-Each one has its script next to it, as a `.json` file with the same name.
-
-## Run the tests
+Then put it in a README. Running this again refreshes the comic and leaves the
+rest of the file alone:
 
 ```
-python -m unittest
+python skills/comicit/scripts/add_to_readme.py README.md my-comic.svg
 ```
 
-The tests need only Python and Git. If you change how something is drawn, redraw
-the comics, because the tests check that they match the code:
+## Good to know
 
-```
-python skills/comicit/scripts/page.py examples/night-shift.json
-python skills/comicit/scripts/panel.py -o examples/first-panel.svg
-python skills/comicit/scripts/character_sheet.py -o examples/characters.svg
-```
+- A page has one to four panels. Ask for more pages to tell a longer story.
+- Every comic takes place at a desk at night, the only setting so far.
+- The AI can misread a project, so check the facts before you publish.
+- The drawing scripts never go online and never run your project's code. Your AI
+  agent reads your files under its own privacy terms.
 
-Run the first command once for each `.json` file in `examples`.
+## Contributing
+
+Ideas, bug reports and pull requests are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

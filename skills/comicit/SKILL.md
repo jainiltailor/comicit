@@ -4,7 +4,7 @@ description: Turn a codebase, a document such as a PDF, or any topic into a shor
 license: MIT
 compatibility: Needs Python 3.9 or newer. No packages to install.
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # ComicIt
