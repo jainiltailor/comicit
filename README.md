@@ -124,6 +124,8 @@ python skills/comicit/scripts/add_to_readme.py README.md my-comic.svg
 Ideas, bug reports and pull requests are welcome. See
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Also listed on [Agensi](https://www.agensi.io/skills/comicit), where you can install it through your connected agent.
+
 ## License
 
 [MIT](LICENSE)
