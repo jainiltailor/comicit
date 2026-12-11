@@ -35,7 +35,7 @@ class ExampleTests(unittest.TestCase):
             with self.subTest(path.name):
                 # Not assertEqual: comparing such long lines can take minutes.
                 same = path.read_bytes() == drawing.encode("utf-8")
-                self.assertTrue(same, "redraw this example, see README.md")
+                self.assertTrue(same, "redraw this example, see CONTRIBUTING.md")
 
     def test_examples_need_nothing_from_elsewhere(self):
         # GitHub shows SVG files as images, where scripts and links do not work.
@@ -57,7 +57,7 @@ class InstructionTests(unittest.TestCase):
         self.assertNotRegex(fields["description"], r": | #|[<>]")
 
     def test_links_lead_somewhere(self):
-        for path in (*ROOT.glob("*.md"), *SKILL.rglob("*.md")):
+        for path in (*ROOT.glob("*.md"), *EXAMPLES.glob("*.md"), *SKILL.rglob("*.md")):
             for link in re.findall(r"\]\(([^)#]+)\)", path.read_text(encoding="utf-8")):
                 if not link.startswith("https://"):
                     self.assertTrue((path.parent / link).exists(), f"{path.name}: {link}")
