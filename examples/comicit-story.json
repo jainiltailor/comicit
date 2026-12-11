@@ -1,0 +1,39 @@
+{
+  "title": "The README Nobody Read",
+  "layout": "story",
+  "panels": [
+    {
+      "caption": "Somewhere in your repo...",
+      "characters": [
+        {"name": "folio", "pose": "slump", "expression": "sad", "at": "left"},
+        {"name": "blot", "pose": "wave", "expression": "happy", "at": "right"}
+      ],
+      "bubbles": [
+        {"text": "I explain everything. Nobody reads me.", "speaker": "folio"},
+        {"text": "What if you were a comic?", "speaker": "blot"}
+      ]
+    },
+    {
+      "view": "window",
+      "characters": [{"name": "nit", "pose": "shrug", "expression": "smug"}],
+      "bubbles": [{"text": "You'd need an image AI. And an API key.", "speaker": "nit"}]
+    },
+    {
+      "view": "mug",
+      "characters": [{"name": "blot", "pose": "point", "at": "left"}],
+      "bubbles": [{"text": "Nope. Plain Python draws every line.", "speaker": "blot"}]
+    },
+    {
+      "scene": "story",
+      "caption": "page.py turns a script into an SVG.",
+      "characters": [
+        {"name": "folio", "pose": "cheer", "expression": "happy", "at": "left"},
+        {"name": "nit", "pose": "stand", "expression": "surprised", "at": "center"}
+      ],
+      "bubbles": [
+        {"text": "I'M A HIT!", "kind": "shout", "speaker": "folio"},
+        {"text": "Wait, am I in this?", "kind": "thought", "speaker": "nit"}
+      ]
+    }
+  ]
+}
