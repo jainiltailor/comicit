@@ -1,0 +1,38 @@
+{
+  "title": "The Very Long Speech",
+  "layout": "story",
+  "panels": [
+    {
+      "caption": "You ask for a comic.",
+      "characters": [
+        {"name": "folio", "pose": "think", "expression": "calm", "at": "left"},
+        {"name": "nit", "pose": "cheer", "expression": "smug", "at": "right"}
+      ],
+      "bubbles": [
+        {"text": "I read your code. Now I'm writing the script.", "speaker": "folio"},
+        {"text": "Great! I prepared a very long speech.", "speaker": "nit"}
+      ]
+    },
+    {
+      "view": "monitor",
+      "characters": [{"name": "nit", "pose": "stand", "expression": "surprised", "at": "left"}],
+      "bubbles": [{"text": "Error: panel 2: bubble 1 does not fit.", "side": "right", "speaker": "monitor"}]
+    },
+    {
+      "view": "window",
+      "characters": [{"name": "blot", "pose": "point", "expression": "happy"}],
+      "bubbles": [{"text": "Leave the drawing alone. Just cut words in the script!", "speaker": "blot"}]
+    },
+    {
+      "caption": "page.py draws it again.",
+      "characters": [
+        {"name": "nit", "pose": "slump", "expression": "angry", "at": "left"},
+        {"name": "blot", "pose": "cheer", "expression": "happy", "at": "right"}
+      ],
+      "bubbles": [
+        {"text": "Hi.", "speaker": "nit"},
+        {"text": "It fits! Into the README you go.", "speaker": "blot"}
+      ]
+    }
+  ]
+}
