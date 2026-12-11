@@ -53,7 +53,7 @@ class Caption:
     padding = 16
 
     def __init__(self, words, max_width):
-        self.lines = wrap(words, self.size, max_width - 2 * self.padding)
+        self.lines = _balanced_wrap(words, self.size, max_width - 2 * self.padding)
         widest = max((text_width(line, self.size) for line in self.lines), default=0)
         self.width = widest + 2 * self.padding
         self.height = len(self.lines) * self.line_height + self.padding

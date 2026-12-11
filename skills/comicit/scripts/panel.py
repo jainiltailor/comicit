@@ -26,7 +26,12 @@ SIDES = ("left", "center", "right")
 SPOTS = {"left": 0.22, "center": 0.5, "right": 0.78}
 LINE_UPS = {0: (), 1: ("center",), 2: ("left", "right"), 3: SIDES}
 # Character sizes to try, as shares of the panel height, until the words fit.
-SIZES = (0.58, 0.5, 0.43, 0.36)
+# Each bubble should be on its speaker's side, so slightly smaller characters are
+# better than bubbles on the wrong side. Only then may bubbles go anywhere.
+ATTEMPTS = (
+    *((size, True) for size in (0.58, 0.5, 0.43)),
+    *((size, False) for size in (0.58, 0.5, 0.43, 0.36)),
+)
 
 DEFAULT_CAPTION = "2 a.m. The code has a story to tell."
 DESCRIPTION = (
@@ -127,7 +132,7 @@ def _overlaps(a, b):
             and a.y < b.y + b.height and b.y < a.y + a.height)
 
 
-def _draw_bubbles(bubbles, frame, camera, taken, cast, heads):
+def _draw_bubbles(bubbles, frame, camera, taken, cast, heads, strict):
     """Place and draw every bubble, or raise an error if they do not fit."""
     zoom = frame.width / camera[2]
     taken = list(taken)
@@ -152,6 +157,8 @@ def _draw_bubbles(bubbles, frame, camera, taken, cast, heads):
         else:
             first = cast[speaker][0] if speaker in cast else SIDES[index % 2 * 2]
             sides = [first, *(side for side in SIDES if side != first)]
+            if strict and speaker in cast:
+                sides = [first]
         for side in sides:
             spot = _place(bubble, side, frame, taken, previous)
             if (spot.y + spot.height <= frame.y + frame.height - PADDING
@@ -195,15 +202,16 @@ def draw_panel(frame, scene="desk", view="wide", caption="", characters=(),
     taken = [_place(box, "left", frame, [], None)] if box.lines else []
 
     cast = _line_up(characters)
-    for size in SIZES:
+    for size, strict in ATTEMPTS:
         figures, heads = _draw_cast(cast, frame, camera, size)
         try:
             if any(_overlaps(spot, head) for spot in taken for head in heads.values()):
                 raise ValueError("the caption covers a character; please shorten it")
-            lettering = _draw_bubbles(bubbles, frame, camera, taken, cast, heads)
+            lettering = _draw_bubbles(bubbles, frame, camera, taken, cast, heads,
+                                      strict)
             break
         except ValueError:
-            if not cast or size == SIZES[-1]:
+            if not cast or (size, strict) == ATTEMPTS[-1]:
                 raise
     if figures:
         parts.append(tag(
@@ -234,7 +242,9 @@ def document(title, description, height, panels):
 def save(path, contents):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(contents.encode("utf-8"))
-    print(f"Wrote {path}")
+    # Some terminals cannot show every file name, which must not look like a failure.
+    encoding = sys.stdout.encoding or "utf-8"
+    print("Wrote", str(path).encode(encoding, "backslashreplace").decode(encoding))
 
 
 def draw_single(caption=DEFAULT_CAPTION):
