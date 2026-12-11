@@ -1,3 +1,6 @@
 # Keep LF everywhere so generated SVGs are identical on every system.
 * text=auto eol=lf
 *.svg text eol=lf
+
+# Never change the bytes of these files.
+*.pdf binary
