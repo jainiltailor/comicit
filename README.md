@@ -21,8 +21,9 @@ too.
 </details>
 <!-- comicit:end -->
 
-ComicIt is a free, open-source skill for AI agents such as Claude Code. The AI
-reads your project and writes the story. Python draws it as an SVG.
+ComicIt is a free, open-source skill for AI agents such as Claude Code, Codex, Cursor,
+GitHub Copilot and Gemini CLI. The AI reads your project and writes the story. Python
+draws it as an SVG. It also works in any AI chat, or with no AI at all.
 
 - **No image AI and no API key.** Drawing needs only Python, with nothing to install.
 - **Made for GitHub.** Comics are small, sharp at any size, and work in light and dark mode.
@@ -32,12 +33,31 @@ reads your project and writes the story. Python draws it as an SVG.
 
 ## Install
 
-You need [Python](https://www.python.org/downloads/) 3.9 or newer, and an AI
-agent that supports skills. These steps are for Claude Code.
+ComicIt uses the open [Agent Skills](https://agentskills.io) format (`SKILL.md`), so the
+same files work in Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and many other
+AI agents.
 
-On macOS or Linux:
+**Any agent, one command.** With [Node.js](https://nodejs.org) installed:
 
+```bash
+npx skills add jainiltailor/comicit
 ```
+
+It asks which of your agents to install it for. Add `-g` to make it available in every project.
+
+**By hand.** Copy the `skills/comicit` folder into your agent's skills folder, then restart the agent:
+
+| Agent | Skills folder |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Codex | `~/.codex/skills/` |
+| Cursor | `~/.cursor/skills/` |
+| Gemini CLI | `~/.gemini/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` |
+
+For example, for Claude Code on macOS or Linux:
+
+```bash
 git clone https://github.com/jainiltailor/comicit.git
 mkdir -p ~/.claude/skills
 cp -r comicit/skills/comicit ~/.claude/skills/
@@ -45,15 +65,18 @@ cp -r comicit/skills/comicit ~/.claude/skills/
 
 On Windows, in PowerShell:
 
-```
+```powershell
 git clone https://github.com/jainiltailor/comicit.git
-New-Item -ItemType Directory -Force "$HOME\.claude\skills"
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force comicit\skills\comicit "$HOME\.claude\skills\"
 ```
 
-No Git? Download `comicit-skill.zip` from the
-[latest release](https://github.com/jainiltailor/comicit/releases/latest) and
-unzip it into the `.claude/skills` folder in your home folder.
+**Claude apps.** Download `comicit-skill.zip` from the
+[latest release](https://github.com/jainiltailor/comicit/releases/latest) and add it as a
+skill in Claude's settings.
+
+No agent? ComicIt also works [in any AI chat](#use-it-in-any-ai-chat) and
+[without AI](#use-it-without-ai).
 
 ## Use it
 
@@ -95,21 +118,30 @@ try.
 
 ![Blot, Folio and Nit in eight poses and eight expressions each](examples/characters.svg)
 
-## Draw without an AI
+## Use it in any AI chat
 
-Write a script yourself, using the
-[script format](skills/comicit/references/script-format.md), and draw it:
+No skills support? [PROMPT.md](PROMPT.md) is the whole skill in one file. Paste it into
+ChatGPT, Gemini, Copilot, Claude or any other AI chat, or upload it, then ask: "Make a comic that explains how DNS works."
+
+The chat does the thinking and writes the comic's script. Save it, then draw it with the command-line tool below. `python comicit.py prompt` prints the same file.
+
+## Use it without AI
+
+All the drawing runs on your computer, with Python 3.9 or newer and nothing to
+install. Download this repository (**Code**, then **Download ZIP**), unzip it, open a
+terminal in that folder and run:
 
 ```
-python skills/comicit/scripts/page.py examples/night-shift.json -o my-comic.svg
+python comicit.py new my-comic.json               # a script to start from
+python comicit.py draw my-comic.json              # draws my-comic.svg
+python comicit.py cast                            # every character, pose and expression
+python comicit.py readme README.md my-comic.svg   # puts the comic in a README
 ```
 
-Then put it in a README. Running this again refreshes the comic and leaves the
-rest of the file alone:
-
-```
-python skills/comicit/scripts/add_to_readme.py README.md my-comic.svg
-```
+Write the words yourself using the
+[script format](skills/comicit/references/script-format.md). Running `readme` again
+refreshes the comic and leaves the rest of the file alone. Use `python3` if `python` is
+not found.
 
 ## Good to know
 
