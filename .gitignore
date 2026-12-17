@@ -13,3 +13,6 @@ Thumbs.db
 # Local settings
 .env
 .claude/settings.local.json
+
+# Skill ZIP built for releases
+dist/
